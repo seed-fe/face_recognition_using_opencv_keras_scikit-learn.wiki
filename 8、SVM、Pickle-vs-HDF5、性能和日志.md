@@ -1,6 +1,6 @@
 如果训练数据量比较大，在预测阶段KNN算法的时间复杂度就会比较高。
 那么有没有更合适的算法呢？其实答案就在上篇手记最后的那张图里，这里我再把它放出来：
-![Scikit-learn官方算法选择指南](//img1.sycdn.imooc.com/5c4154640001d8d421221323.png)
+![Scikit-learn官方算法选择指南](https://github.com/seed-fe/face_recognition_using_opencv_keras_scikit-learn/blob/master/ml_choosing_map.png)
 这张图是Scikit-learn官方教程里给出的机器学习算法选择指导，从图中可以看到，对于分类问题，当样本数量小于10万的时候可以优先考虑Linear SVC，也就是线性支持向量分类器，这就引出了支持向量机（SVM）算法，这篇手记里就要用SVM替换KNN，并对两者的性能进行简单的比较。另外，从这幅图中还可以看到，当样本数量大于10万的时候才用SGD Classifier，因此系列第四、五篇中直接用少量的数据训练一个带有大量参数的CNN模型其实是不恰当的，这也是为什么要写系列六、七、八篇的原因。
 ## 重新划分程序文件并用Pickle保存特征向量
 在开始应用SVM算法之前，我首先要从工程角度对程序进行一点改进。之前训练KNN模型的时候，每次改变参数后再运行都要将图片加载到内存，然后通过facenet计算出图片的128维特征向量，而计算特征向量的这一步其实是比较耗时的，现在再训练SVM算法，可能也需要调整参数反复训练，每次调整过参数重新训练SVM模型都重复计算特征向量就很浪费时间。
@@ -252,7 +252,9 @@ if __name__ == "__main__":
 ```
 
 运行`face_classifier.py`程序，画出的学习曲线如下，
-![SVM分类器的学习曲线](//img1.sycdn.imooc.com/5ca4c0df0001e58e04020266.png)
+
+![SVM分类器的学习曲线](https://github.com/seed-fe/face_recognition_using_opencv_keras_scikit-learn/blob/facenet%2Bsvm/svm_learning_curve.png)
+
 从曲线图可以看到，当只用十分之一的训练数据训练的时候，训练准确率比测试准确率大比较多，出随着训练数据量的增大，训练准确率和测试准确率都在提升，且越来越接近，最终用全部数据集训练并10折交叉验证的结果是：
 训练准确率——0.99474651
 测试准确率——0.99372937
