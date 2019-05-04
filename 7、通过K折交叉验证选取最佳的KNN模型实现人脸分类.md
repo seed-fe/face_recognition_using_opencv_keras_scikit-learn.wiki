@@ -124,7 +124,8 @@ k vs accuracy:
 The best k is:  1
 The accuracy is:  0.8816841726366063 When n_neighbor is:  1
 ```
-![图片描述](//img.mukewang.com/5be449a600012dc703950266.png)
+![图片描述](https://github.com/seed-fe/face_recognition_using_opencv_keras_scikit-learn/blob/master/k_vs_accuracy/k_vs_accuracy_no_l2_no_shuffle.png)
+
 可以看到，没有对128维人脸特征进行L2_normalization操作的时候KNN模型的准确率比较低，k=1的时候最高也只有88%+，显然不够好。L2_normalization是**对128维特征向量取L2范数，然后在128维的每一维上都除以L2范数**。下面我加上这一步，也就是在`img_to_encoding`函数里加上：
 ```
 embedding = embedding / np.linalg.norm(embedding, axis = 1, keepdims = True)
@@ -173,7 +174,8 @@ k vs accuracy:
 The best k is:  1
 The accuracy is:  0.9719781043685911 When n_neighbor is:  1
 ```
-![图片描述](//img.mukewang.com/5be595870001fca904020266.png)
+![图片描述](https://github.com/seed-fe/face_recognition_using_opencv_keras_scikit-learn/blob/master/k_vs_accuracy/k_vs_accuracy_l2_no_shuffle.png)
+
 可以看到模型的准确率有显著提升，k=1的时候最高达到了97%+。
 
 为什么L2_normalization会对结果有这么显著的提升呢？
@@ -232,7 +234,8 @@ k vs accuracy:
 The best k is:  1
 The accuracy is:  0.9897777777777778 When n_neighbor is:  1
 ```
-![图片描述](//img.mukewang.com/5be5959f0001930c04020266.png)
+![图片描述](https://github.com/seed-fe/face_recognition_using_opencv_keras_scikit-learn/blob/master/k_vs_accuracy/k_vs_accuracy20181102_l2norm.png)
+
 可以看到，k=1时最高准确率接近99%，比之前又有了几个百分比的提升，这又是为什么呢？
 在`load_dataset`函数里我是按类别的顺序读取图片数据的，如果在数据划分的时候不对数据增加一步随机打散的操作，很可能出现在测试集或者训练集中某一类数据远高于其他类数据，比如在测试集中，“我”的人脸远多于其他人脸。之所以要在数据划分的时候对数据进行shuffle操作，目的是为了让交叉验证中的训练集和测试集的数据类别分布更平衡。
 在最开始讲解KNN算法的原理的时候已经说过了，KNN预测的时候是在训练集里选取k个距离预测样本最近的样本，然后进行投票，取k个样本中占最多数的类别作为预测的类别，假如由于样本分布不平衡导致在k个样本中错误的类别占到了最多数，就会导致预测错误，因此，样本分布越不平衡，KNN的预测错误率就可能越高，这也是KNN算法的一个特点，就是**对样本平衡度的依赖较高**。
@@ -266,9 +269,8 @@ def predict(self, image):
 ## 总结
 唔，这篇好长，能看到这里的童鞋一定是对这个项目有点兴趣吧，这里把[完整代码](https://github.com/seed-fe/face_recognition_using_opencv_and_keras/tree/master)奉上，大家可以参考，关注，后续还会有改进更新。
 从以上我探索的过程可以看出，数据类别的平衡度和是否归一化对KNN算法的性能都有影响，从之前的手记里也能看到，数据的收集，不良数据的剔除也对CNN模型性能有很大影响，由此我们可以得出一个结论：**数据的收集、整理和预处理是提升机器学习模型准确率的一个关键因素**。而同样重要的则是机器学习算法的选择，在选择机器学习算法的时候最好能先了解影响算法准确率的因素以及算法的优缺点，提到这个，我要说一下，在实际运行实时人脸识别程序的时候发现识别速度明显比之前用CNN模型的时候要慢，这是因为KNN算法在预测的时候要将新样本与所有训练样本进行比较（**时间复杂度达到O(n)**，n代表已知样本数），还是比较耗时的，这样一来实时性就不够了。作为一个工程师，既然还有问题，那就要继续改进，这个系列就还要继续，至于如何继续，我先放一张图：
-![图片描述](//img.mukewang.com/5be5962f0001d8d421221323.png)
+![图片描述](https://github.com/seed-fe/face_recognition_using_opencv_keras_scikit-learn/blob/master/ml_choosing_map.png)
 欲知详情，且听下回分解。
-由于我也是边学习边记录，所以更新速度稍慢，感谢理解。
 
 ## 参考资料
 
