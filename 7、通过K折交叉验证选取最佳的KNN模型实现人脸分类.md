@@ -245,7 +245,7 @@ The accuracy is:  0.9897777777777778 When n_neighbor is:  1
 得到了效果最佳的模型，接着就把模型保存下来，在`Knn_Model`这个类里再定义几个函数：
 
 ```
-	def train(self, dataset):
+    def train(self, dataset):
         self.model.fit(dataset.X_train, dataset.y_train)
     def save_model(self, file_path):
         #save model
